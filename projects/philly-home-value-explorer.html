@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Philly Home Value Explorer — Yang Hu</title>
+  <meta name="description" content="Explore Philadelphia home values by ZIP code with an interactive map and side-by-side neighborhood comparisons built with React, FastAPI and PostgreSQL.">
+  <link rel="canonical" href="https://yang-hu.com/projects/philly-home-value-explorer.html">
+  <link rel="icon" href="/assets/monogram.svg">
+  <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js"></script>
+</head>
+<body class="detail">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/" aria-label="Yang Hu home"><img src="/assets/monogram.svg" alt="" width="62" height="44"></a>
+    <nav class="site-nav" aria-label="Main">
+        <button type="button" class="toggle menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Menu" hidden><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button>
+        <div id="nav-list">
+          <a href="/">Home</a>
+          <a href="/experience/">Experience</a>
+          <a href="/research/">Research</a>
+          <a href="/projects/" aria-current="location">Projects</a>
+          <a href="/education/">Education</a>
+        </div>
+      </nav>
+    <button class="toggle theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <a class="return" href="/projects/">Projects</a>
+    <article class="reading">
+      <div class="byline">
+        <h1>Philly Home Value Explorer</h1>
+        <p class="meta">Team project · Data visualization</p>
+      </div>
+      <div class="prose">
+        <p>Two Philadelphia ZIP codes can have similar home values today and very different histories. Our team built Philly Home Value Explorer to show those histories alongside local property assessments, school enrollment, reported crime and census data.</p>
+        <div class="resources">
+          <a href="https://github.com/younghu312/philly-home-value-explorer" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+
+        <h2>System architecture</h2>
+        <ul>
+          <li><strong>Data preparation.</strong> The project combines the Zillow Home Value Index (ZHVI) with Philadelphia property assessments, incident reports and school records. ZIP codes link records across datasets.</li>
+          <li><strong>Backend.</strong> FastAPI serves map layers, neighborhood profiles, rankings and comparisons from PostgreSQL. The demographics service caches American Community Survey results by ZIP code.</li>
+          <li><strong>Frontend.</strong> React manages the selected ZIP codes and map layer. Leaflet draws the geographic boundaries, and Recharts plots monthly trends.</li>
+        </ul>
+
+        <h2>Exploring the map</h2>
+        <p>The map pairs GeoJSON boundaries with a value for each ZIP code. Switching layers lets a visitor compare Zillow’s home value index with median assessed property values, then look at school counts or reported crime in the same area.</p>
+
+        <h2>Comparing neighborhoods</h2>
+        <p>Visitors can select two or three ZIP codes. The comparison page shows monthly home values and reported incidents alongside a summary of properties, schools and enrollment.</p>
+        <p>One SQL query calculates the summary. It groups each dataset by ZIP code before joining the results, so a property contributes once to the average even when its ZIP code contains several schools. The API returns that summary and both time series in one response.</p>
+
+        <h2>Neighborhood rankings</h2>
+        <p>Which ZIP codes saw home values rise fastest over a chosen period? The backend ranks them by compound growth, using the first and last observations in each series. Visitors can also explore rankings for safety and student hubs.</p>
+
+        <h2>Tech stack</h2>
+        <ul class="stack">
+          <li>React and JavaScript</li>
+          <li>Leaflet and GeoJSON</li>
+          <li>Recharts</li>
+          <li>Python and FastAPI</li>
+          <li>PostgreSQL</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <a href="/" class="return">Home</a>
+    <small>© <span id="year"></span> Yang Hu</small>
+    <div class="contacts">
+        <a href="mailto:yh312@upenn.edu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+        <a href="https://github.com/younghu312" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+      </div>
+  </footer>
+</body>
+</html>

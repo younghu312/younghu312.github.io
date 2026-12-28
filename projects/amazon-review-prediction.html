@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon Review Helpfulness Prediction — Yang Hu</title>
+  <meta name="description" content="How well does RoBERTa predict helpful votes on Amazon reviews across years and product categories? Explore Yang Hu’s training experiments and the team’s results at Penn.">
+  <link rel="canonical" href="https://yang-hu.com/projects/amazon-review-prediction.html">
+  <link rel="icon" href="/assets/monogram.svg">
+  <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js"></script>
+</head>
+<body class="detail">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/" aria-label="Yang Hu home"><img src="/assets/monogram.svg" alt="" width="62" height="44"></a>
+    <nav class="site-nav" aria-label="Main">
+        <button type="button" class="toggle menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Menu" hidden><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button>
+        <div id="nav-list">
+          <a href="/">Home</a>
+          <a href="/experience/">Experience</a>
+          <a href="/research/">Research</a>
+          <a href="/projects/" aria-current="location">Projects</a>
+          <a href="/education/">Education</a>
+        </div>
+      </nav>
+    <button class="toggle theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <a class="return" href="/projects/">Projects</a>
+    <article class="reading">
+      <div class="byline">
+        <h1>Amazon Review Helpfulness Prediction</h1>
+        <p class="meta">University of Pennsylvania · CIS 5300</p>
+      </div>
+      <div class="prose">
+        <p>Two shoppers can give a product five stars, yet only one review gets helpful votes. We studied how much the wording of a review tells us about those votes and what we can learn from the product’s popularity.</p>
+        <div class="resources">
+          <a href="https://github.com/younghu312/AmazonReviewPrediction" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+
+        <h2>Designing the experiment</h2>
+        <p>We used Amazon Reviews 2023 to distinguish reviews with at least three helpful votes from those with zero. We excluded reviews with one or two votes and balanced the two classes in each test set.</p>
+        <ul>
+          <li><strong>Training.</strong> We fine-tuned RoBERTa on 24,000 Electronics reviews from 2015–2018 and used 3,000 more to select the model.</li>
+          <li><strong>Testing.</strong> We held out products across splits and removed duplicate reviews. We tested on 23,000 reviews across five sets, changing either the year or the category to see how well the model generalized.</li>
+        </ul>
+
+        <h2>Combining text and metadata</h2>
+        <p>RoBERTa read each review’s title and body. We tried adding metadata during fine-tuning and training the model to ignore differences between domains. The most accurate approach on average was late fusion. A separate logistic regression model combined RoBERTa’s score with eight features, including review length, verified purchase status, images and product rating statistics.</p>
+
+        <h2>Results</h2>
+        <p>Late fusion improved accuracy on all five test sets across three random seeds. On the four sets that changed year or category, the average gain was <strong>2.33 percentage points</strong>.</p>
+        <table class="review-results">
+          <caption>Mean accuracy across three runs</caption>
+          <thead>
+            <tr><th scope="col">Test set</th><th scope="col">Text only</th><th scope="col">Late fusion</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Electronics, 2015–2018</th><td>80.17%</td><td>82.17%</td></tr>
+            <tr><th scope="row">Electronics, 2021</th><td>75.79%</td><td>78.39%</td></tr>
+            <tr><th scope="row">Books</th><td>76.97%</td><td>78.06%</td></tr>
+            <tr><th scope="row">Home &amp; Kitchen</th><td>76.56%</td><td>79.82%</td></tr>
+            <tr><th scope="row">Beauty &amp; Personal Care</th><td>74.60%</td><td>76.95%</td></tr>
+          </tbody>
+        </table>
+        <p>Product rating counts and averages came from a 2023 snapshot, years after shoppers posted the reviews. When we restricted metadata to information available at posting time, the average gain on the four shifted sets was still 1.84 percentage points.</p>
+
+        <h2>Tech stack</h2>
+        <ul class="stack">
+          <li>Python</li>
+          <li>PyTorch</li>
+          <li>Hugging Face Transformers</li>
+          <li>RoBERTa-base</li>
+          <li>CUDA</li>
+        </ul>
+
+        <h2>My contribution</h2>
+        <p>I built the training and prediction pipeline for the text-only, metadata and domain-adversarial RoBERTa models. I ran the hyperparameter search, tested how truncating long reviews affected accuracy and exported predictions for each random seed so the team could compare models on the same reviews.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <a href="/" class="return">Home</a>
+    <small>© <span id="year"></span> Yang Hu</small>
+    <div class="contacts">
+        <a href="mailto:yh312@upenn.edu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+        <a href="https://github.com/younghu312" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+      </div>
+  </footer>
+</body>
+</html>

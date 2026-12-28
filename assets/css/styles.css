@@ -258,6 +258,9 @@ a:is(:hover,:focus-visible) .arrow { transform: translateX(3px); }
 .logo[src$="tiktok.png"] { object-fit: cover; width: 3rem; height: 3rem; margin-inline: calc((clamp(4rem, 6vw, 6rem) - 3rem) / 2); clip-path: circle(48%); }
 .employer strong { display: block; font-size: clamp(1.25rem,1.6vw,1.625rem); letter-spacing: -.035em; }
 .employer span span { color: var(--muted); }
+.job-team { display: block; margin-top: .375rem; font-size: .875rem; text-wrap: balance; }
+.case-link { display: block; margin-top: .5rem; color: var(--accent); font-size: .9375rem; font-weight: 500; }
+.job:is(:hover,:focus-visible) .case-link { text-decoration: underline; text-underline-offset: .2em; }
 .contribution { max-width: 50ch; color: var(--body); }
 .job:is(:hover,:focus-visible) .employer strong { color: var(--accent); }
 .job .arrow { width: 2rem; height: 2rem; }
@@ -284,6 +287,7 @@ a:is(:hover,:focus-visible) .arrow { transform: translateX(3px); }
 .project, .education-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: calc(var(--gutter) * 1.75); align-items: center; }
 .project { padding-block: clamp(2.5rem, 5vw, 5rem) 0; }
 .project h2 { font-size: clamp(3.25rem,5vw,5rem); }
+.project + .project { margin-top: var(--gutter); border-top: 1px solid var(--line); }
 .tools { color: var(--muted); margin-top: 1rem; }
 .walkthrough { background: var(--soft); padding: clamp(1.5rem, 3vw, 3rem); }
 .sound { color: var(--ink); display: block; width: 100%; margin: 1rem auto 2.5rem; }
@@ -299,7 +303,22 @@ a:is(:hover,:focus-visible) .arrow { transform: translateX(3px); }
 .stages input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stages input:not(:checked) + label + p { display: none; }
 .stages p { grid-column: 1 / -1; padding-top: 1.25rem; min-height: 6.5rem; }
+.illustrated-stages svg {
+  display: block;
+  width: 100%;
+  max-width: 11rem;
+  margin: .5rem auto 2.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+.illustrated-stages input:checked + label svg { color: var(--mark); }
 @media (prefers-reduced-motion: no-preference) {
+  .illustrated-stages svg { transition: color .2s, transform .3s var(--ease); }
+  .illustrated-stages input:checked + label svg { transform: translateY(-.35rem); }
+  .illustrated-stages label:hover svg { transform: translateY(-.35rem); }
   .wave, .transcript, .notes { transition: opacity .3s var(--ease), transform .4s var(--ease); transform-origin: center; }
   .walkthrough:has(input:not(:first-child):checked) .wave { transform: scaleY(.05); }
   .job:is(:hover,:focus-visible) .logo { transform: translateY(-3px); }
@@ -331,6 +350,23 @@ a:is(:hover,:focus-visible) .arrow { transform: translateX(3px); }
 .prose { max-width: 68ch; }
 .prose > p:first-child { font-size: clamp(1.0625rem, 1.45vw, 1.25rem); }
 .prose h2 { margin-block: 2.5rem 1.25rem; font-size: 2.25rem; }
+.project-preview { display: block; margin-block: 1.25rem; cursor: zoom-in; }
+.project-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.project-preview:hover img { border-color: var(--accent); }
+.review-results {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.75rem;
+  font-size: clamp(.875rem, 1.5vw, 1rem);
+  text-align: right;
+}
+.review-results caption, .review-results tbody th { text-align: left; font-weight: 400; }
+.review-results caption { color: var(--muted); padding-bottom: .5rem; }
+.review-results th, .review-results td { padding-block: .65rem; border-bottom: 1px solid var(--line); }
+.review-results thead th { color: var(--ink); font-weight: 560; }
+.review-results th:first-child { text-align: left; }
+.review-results td { padding-left: .75rem; font: .95em var(--mono); white-space: nowrap; }
+.review-results td:last-child { color: var(--accent); }
 .prose ul { padding-left: 1.25rem; }
 .prose p + ul, .prose li + li { margin-top: .875rem; }
 .prose li::marker { color: var(--mark); }

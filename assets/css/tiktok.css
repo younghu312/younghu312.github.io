@@ -1,0 +1,157 @@
+/* Use the detail page's margin for the byline and section navigation. */
+.case-study { grid-template-columns: 32% minmax(0, 1fr); }
+.case-study .byline { font-size: .9375rem; color: var(--muted); }
+.case-company { display: inline-flex; align-items: center; gap: .875rem; font: 3.25rem/1 var(--serif); }
+.case-company .company-logo { margin: 0; }
+.case-company .arrow { width: 1.25rem; height: 1.25rem; }
+.case-role { font-size: 1.125rem; font-weight: 560; color: var(--ink); margin: 1.5rem 0 .25rem; }
+.case-dates { margin-top: 1rem; font: .875rem/1.7 var(--mono); }
+.case-index { display: grid; justify-items: start; margin-top: 2rem; }
+.case-index a { display: flex; align-items: center; min-height: 44px; gap: .75rem; }
+.case-index a::before { content: ''; width: 1rem; height: 1px; background: var(--line); }
+.case-index a:is(:hover, :focus-visible)::before { background: var(--accent); }
+@media (max-height: 40rem) {
+  .case-study .byline { position: static; }
+}
+
+.case-study .prose { max-width: 68ch; font-size: 1.0625rem; line-height: 1.7; }
+.case-study h1 { font-size: clamp(3.5rem, 5.6vw, 5.5rem); line-height: 1; letter-spacing: -.035em; }
+.case-study .case-lead { margin-top: 2rem; font-size: clamp(1.2rem, 1.55vw, 1.375rem); line-height: 1.5; color: var(--ink); }
+.case-study p + p { margin-top: 1.25rem; }
+.case-study .byline .case-role + p, .case-study .byline .case-dates + p { margin-top: .25rem; }
+.case-study h2 { font-size: clamp(2.375rem, 3.25vw, 3.25rem); margin: 4.25rem 0 1.5rem; scroll-margin-top: 2rem; }
+.case-study h3 { font: 590 1.2rem/1.4 Geist, sans-serif; margin: 2rem 0 .65rem; }
+.case-study dl { margin: 0; }
+.case-study dt { font-weight: 580; color: var(--ink); }
+.case-study dd { margin: 0; }
+.case-study dl > div + div { margin-top: 1rem; }
+.impact { margin-top: 2.75rem; padding: 1.75rem 0 2rem; border-block: 1px solid var(--line); }
+.impact h2 { margin-top: 0; font-size: 2.125rem; }
+.impact dl > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; font-size: 1rem; }
+.impact dt { color: var(--accent); }
+.decisions, .example { margin-block: 1.5rem; }
+.decisions > div { padding-left: 1.25rem; border-left: 2px solid var(--mark); }
+.example { padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--soft); }
+.example h3 { margin-top: 0; font-size: 1rem; color: var(--accent); }
+.skills { border-block: 1px solid var(--line); margin-top: 3rem; }
+.skills summary { padding: 1.2rem 0; font: 2rem/1.2 var(--serif); }
+.skills summary::marker { font-size: 1rem; color: var(--accent); }
+.skills dl { padding-bottom: 1.5rem; font-size: 1rem; }
+.case-study .case-return { margin-top: 2.5rem; }
+
+/* A continuous reasoning path with a distinct evidence request. */
+.case-study figure, .report-flow { margin-block: 2rem; font-size: 1rem; line-height: 1.5; }
+.case-study figcaption { font-size: .9375rem; margin-bottom: 1.5rem; color: var(--muted); }
+.case-study ol { padding: 0; list-style: none; }
+.investigation ol { margin-left: .45rem; }
+.investigation li { position: relative; padding-left: 2rem; }
+.investigation li + li { margin: 0; }
+.investigation li:not(:last-child) { padding-bottom: 1.5rem; }
+.investigation li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .75rem;
+  height: 100%;
+  border-left: 1px solid var(--accent);
+}
+.investigation li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .75rem;
+  translate: -45% -50%;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--accent);
+}
+.investigation li:last-child::after { background: var(--accent); }
+.investigation strong { display: block; margin-bottom: .25rem; }
+.evidence-branch { margin-top: 1rem; position: relative; background: var(--soft); padding: 1rem 1.25rem; }
+.evidence-branch strong { color: var(--accent); }
+.evidence-branch::before {
+  content: '';
+  position: absolute;
+  width: 2rem;
+  right: 100%;
+  top: 50%;
+  border-top: 1px dashed var(--accent);
+}
+
+/* The same arrow follows the reading order in each diagram. */
+.report-flow, .evaluation ol { display: grid; align-items: center; text-align: center; color: var(--ink); }
+.case-study .report-flow { grid-template-columns: repeat(5, 1fr); gap: 2rem; border-block: 1px solid var(--line); padding-block: 1.75rem; }
+.report-flow li, .evaluation li { position: relative; font-size: .9375rem; }
+.case-study .report-flow li, .case-study .evaluation li { margin: 0; }
+.report-flow li:not(:last-child)::after, .evaluation li::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1rem);
+  translate: -50% -50%;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: var(--accent);
+  mask: url('../arrow.svg') center/contain no-repeat;
+}
+.evaluation ol { grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 1.75rem 1rem; background: var(--soft); }
+.evaluation li:nth-child(4) { grid-column: 3; grid-row: 2; }
+.evaluation li:nth-child(5) { grid-column: 2; grid-row: 2; }
+.evaluation li:nth-child(6) { grid-column: 1; grid-row: 2; }
+.evaluation li:nth-child(4)::after, .evaluation li:nth-child(5)::after { left: -1rem; rotate: 180deg; }
+.evaluation li:nth-child(3)::after { top: calc(100% + 1rem); left: 50%; rotate: 90deg; }
+.evaluation li:nth-child(6)::after { top: -1rem; left: 50%; rotate: -90deg; }
+
+@media (max-width: 68rem) {
+  .case-study .report-flow { grid-template-columns: 1fr; gap: 1.875rem; }
+  .report-flow li:not(:last-child)::after { left: 50%; top: calc(100% + .9375rem); rotate: 90deg; }
+  .impact dl > div { display: block; }
+}
+@media (max-width: 48rem) {
+  .case-study { grid-template-columns: 1fr; gap: 2rem; }
+  .case-study .byline { position: static; }
+  .case-company { font-size: 2.5rem; }
+  .case-company .company-logo { width: 2.75rem; height: 2.75rem; }
+  .case-role { margin-top: 1rem; }
+  .case-study .byline .case-dates { margin-top: .625rem; }
+  .case-index { display: none; }
+  .case-study h1 { font-size: clamp(2.85rem, 10vw, 4.5rem); }
+  .case-study h2 { margin-top: 3rem; }
+  .impact h2 { margin-top: 0; }
+  .case-study .prose { font-size: 1rem; }
+}
+@media (max-width: 36rem) {
+  .evaluation ol { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .evaluation li { font-size: .875rem; }
+  .evaluation li:nth-child(3) { grid-area: 2 / 2; }
+  .evaluation li:nth-child(4) { grid-area: 3 / 2; }
+  .evaluation li:nth-child(5) { grid-area: 3 / 1; }
+  .evaluation li:nth-child(6) { grid-area: 2 / 1; }
+  .evaluation li:nth-child(2)::after { top: calc(100% + 1rem); left: 50%; rotate: 90deg; }
+  .evaluation li:nth-child(5)::after { top: -1rem; left: 50%; rotate: -90deg; }
+}
+
+/* Optional, explicitly approved outcomes. */
+.case-metric { margin-top: 1.5rem; font-size: .9375rem; }
+.case-metric strong { display: block; font: 2.25rem/1.25 var(--serif); color: var(--accent); }
+.impact:has(.case-metric) dl { display: none; }
+.impact .case-metric strong {
+  white-space: nowrap;
+  font-size: min(2.25rem, 10vw);
+}
+@media (min-width: 68rem) {
+  .impact .case-metric {
+    display: grid;
+    grid-template-columns: minmax(16rem, max-content) 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
+.case-accuracy { width: 100%; margin-top: 1.75rem; text-align: left; font-size: .9375rem; }
+.case-accuracy caption { margin-bottom: 1rem; text-align: left; color: var(--muted); }
+.case-accuracy th { font-weight: 550; }
+.case-accuracy td { width: 31%; padding: .5rem .375rem; font: .875rem var(--mono); }
+.case-accuracy span { display: block; height: .25rem; margin-top: .375rem; background: var(--muted); }
+.case-accuracy td:last-child span { background: var(--accent); }

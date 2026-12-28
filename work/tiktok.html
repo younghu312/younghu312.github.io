@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TikTok — Yang Hu</title>
-  <meta name="description" content="TikTok Internship — Yang Hu">
+  <title>AI &amp; Data Engineering at TikTok — Yang Hu</title>
+  <meta name="description" content="How Yang Hu built evidence-based bug triage agents and improved root cause analysis, security report validation and privacy workflows at TikTok.">
   <link rel="canonical" href="https://yang-hu.com/work/tiktok.html">
   <link rel="icon" href="/assets/monogram.svg">
   <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/tiktok.css">
   <script src="/assets/js/main.js"></script>
 </head>
 <body class="detail">
@@ -31,16 +32,182 @@
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <a class="return" href="/experience/">Experience</a>
-    <article class="reading">
+    <article class="reading case-study">
       <div class="byline">
-        <img class="company-logo" src="/assets/thumbs/tiktok.png" alt="">
-        <h1>TikTok</h1>
-        <p class="meta">Data Engineer Intern · May 2026 – Aug 2026</p>
+        <a class="case-company" href="https://www.tiktok.com" target="_blank" rel="noopener">
+          <img class="company-logo" src="/assets/thumbs/tiktok.png" alt="" width="56" height="56">
+          TikTok <span class="arrow" aria-hidden="true"></span>
+        </a>
+        <p class="case-role">AI &amp; Data Engineering Intern</p>
+        <p>Privacy and Data Protection Office<br>Innovation Team</p>
+        <p class="case-dates"><time datetime="2026-05">May</time> – <time datetime="2026-08">August 2026</time> · 12 weeks</p>
+        <p>San Jose, California, United States</p>
+        <nav class="case-index" aria-label="In this case study">
+          <a href="#architecture">Investigation system</a>
+          <a href="#triage">Bug triage</a>
+          <a href="#validation">Security reports</a>
+          <a href="#reliability">Evaluation and reliability</a>
+          <a href="#compliance">Privacy compliance</a>
+          <a href="#lessons">What I learned</a>
+        </nav>
       </div>
       <div class="prose">
-        <p>
-          <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a> is a global social media platform known for short-form video content, creator-driven communities, and large-scale content recommendation systems powered by advanced data infrastructure and AI.
-        </p>
+        <h1>Building AI agents for privacy and security engineering</h1>
+        <p class="case-lead">When an engineer can’t reproduce a bug, what would justify setting the report aside? At TikTok, I built the part of a triage agent that decides when the evidence is too thin to make that recommendation.</p>
+        <p>On the Innovation Team in TikTok’s Privacy and Data Protection Office (PDPO), I connected large language models to engineering tools, evaluated their conclusions against resolved issues and managed the daily operation of a root cause analysis workflow.</p>
+
+        <section class="impact" aria-labelledby="impact">
+          <h2 id="impact">What changed</h2>
+          <dl>
+            <div>
+              <dt>Defect triage</dt>
+              <dd>I launched a capability that flags gaps in an investigation before a reviewer decides whether a defect is reproducible.</dd>
+            </div>
+            <div>
+              <dt>Security reviews</dt>
+              <dd>Our team shortened validation time. In a small, human-checked offline evaluation, the agent also identified affected services, APIs and repositories more accurately.</dd>
+            </div>
+            <div>
+              <dt>Report delivery</dt>
+              <dd>Completion checks and fixes to tool integrations helped more results reach engineers in the issue tracker.</dd>
+            </div>
+          </dl>
+          <!-- metrics:impact -->
+          <p class="case-metric"><strong>4,600+</strong> Historical engineering issues covered by the team’s root cause analysis system.</p>
+          <p class="case-metric"><strong>63.18% → 77.13%</strong> Weighted RCA accuracy increased by 13.95 percentage points.</p>
+          <p class="case-metric"><strong>48.45% → 68.62%</strong> Weighted fix-plan accuracy increased by 20.17 percentage points.</p>
+          <p class="case-metric"><strong>10 days → 7 days</strong> Average security report validation time fell by 30%.</p>
+          <p class="case-metric"><strong>60%</strong> Reduction in manual effort for privacy reviews of external data sharing.</p>
+          <!-- /metrics:impact -->
+        </section>
+
+        <section aria-labelledby="architecture">
+          <h2 id="architecture">Building agents for root cause analysis</h2>
+          <p>A bug report describes what someone saw. To explain why it happened, an engineer might need a service dependency, a line of source code and the configuration in effect at the time. I helped build a root cause analysis (RCA) system that brings those pieces together for review.</p>
+          <p>I developed specialized investigation skills for the agent. Each skill defines which sources apply, what would support or contradict a proposed cause, and what the report must contain. I connected these skills to engineering tools through the Model Context Protocol (MCP) so the agent could draw on runtime evidence and historical issues.</p>
+
+          <figure class="investigation">
+            <figcaption>Conceptual investigation workflow</figcaption>
+            <ol>
+              <li><strong>Issue report</strong><span>Extract the symptom, time window and affected components.</span></li>
+              <li><strong>LLM reasoning</strong><span>Identify likely services and select a domain skill to test a possible cause.</span>
+                <div class="evidence-branch">
+                  <strong>Evidence retrieval</strong>
+                  <span>MCP tools return relevant logs, source code, configuration and prior findings, including any gaps in coverage.</span>
+                </div>
+              </li>
+              <li><strong>Agent assessment</strong><span>Weigh the evidence and draft a report with a proposed cause, remaining uncertainty and a possible fix.</span></li>
+              <li><strong>Human review</strong><span>Engineers check the findings, decide what to do and record corrections for evaluation.</span></li>
+            </ol>
+          </figure>
+          <p>This division of work made failures easier to trace. I could check whether a tool returned the right material, then examine how the agent interpreted it. That distinction shaped the triage capability I owned.</p>
+        </section>
+
+        <section aria-labelledby="triage">
+          <h2 id="triage">Teaching an agent when to withhold judgment</h2>
+          <p>I independently designed, implemented and launched a skill for identifying potentially non-reproducible defects within the team’s bug triage system. A mistaken dismissal could leave a real privacy or security defect unresolved. I prioritized precision when the agent recommended that a report appeared non-reproducible.</p>
+          <h3>Choosing the evidence</h3>
+          <p>The agent starts with the original report and any existing RCA findings. It extracts the affected component, execution conditions, symptoms and time window. It also looks for follow-up details that might change how an engineer would reproduce the issue.</p>
+          <p>I made source selection part of the decision. For a client-side freeze, application stability signals and crash reports may matter more than backend logs. The agent records what each relevant tool could inspect, what it found and whether the request completed. A timeout leaves that part of the investigation open.</p>
+          <h3>Three outcomes for a reviewer</h3>
+          <dl class="decisions">
+            <div>
+              <dt>Failure observed</dt>
+              <dd>A credible crash or exception warrants investigation, even if another source looks normal. The agent surfaces the conflicting evidence and points the reviewer to the signal.</dd>
+            </div>
+            <div>
+              <dt>No supporting signal found</dt>
+              <dd>When the relevant checks succeeded and the available reproduction details yielded no failure, the agent can recommend a non-reproducible classification for review.</dd>
+            </div>
+            <div>
+              <dt>Evidence incomplete</dt>
+              <dd>The agent identifies the gap, leaves the conclusion open and suggests a follow-up check or a request for more reproduction details.</dd>
+            </div>
+          </dl>
+          <p>In each case, a human reviewer decides whether to close the issue. The report gives them a way to challenge the recommendation by tracing it back to the evidence.</p>
+          <aside class="example" aria-labelledby="example">
+            <h3 id="example">Illustrative example · Fictional case</h3>
+            <p>A user reports that an app froze while saving a change. The service logs show that the save succeeded, but the client diagnostics tool timed out. The successful save tells us very little about whether the screen kept responding.</p>
+            <p>The agent marks the investigation inconclusive and recommends checking client diagnostics again. If a crash report later appears for that time window, the reviewer has a concrete lead to pursue.</p>
+          </aside>
+        </section>
+
+        <section aria-labelledby="validation">
+          <h2 id="validation">Validating external security reports</h2>
+          <p>I worked with TikTok’s privacy red team on a workflow for external bug bounty submissions. Engineers had to sort through reports of varying quality, identify urgent cases and find the teams and code involved. I helped connect intake, prioritization and investigation with a way for reviewers to correct the agent.</p>
+          <ol class="report-flow">
+            <li>Structure the report</li>
+            <li>Prioritize for review</li>
+            <li>Identify affected assets</li>
+            <li>Investigate the cause</li>
+            <li>Collect reviewer feedback</li>
+          </ol>
+          <h3>From product behavior to source code</h3>
+          <p>I built the capability that identifies the engineering assets behind a reported behavior. A reporter might name a product feature, while the investigator needs a service, an API endpoint and a repository. A missing link between a service and its code could send the rest of the investigation in the wrong direction.</p>
+          <p>I filled gaps in the service and repository mappings and improved the code lineage information available to the agent. I then wrote logic to follow those relationships and propose relevant assets for the next stage. Security engineers’ corrections helped us refine both the mappings and the investigation instructions.</p>
+          <!-- metrics:validation -->
+          <p class="case-metric"><strong>30 reports</strong> External security reports processed by the workflow in the first three weeks after launch.</p>
+          <p class="case-metric"><strong>62.5% → 79.2%</strong> Affected-asset localization accuracy in a human-validated offline evaluation of 13 security reports. The increase was 16.7 percentage points.</p>
+          <table class="case-accuracy">
+            <caption>Identification accuracy in a human-validated offline evaluation of 13 security reports.</caption>
+            <thead><tr><th scope="col">Asset</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody><tr><th scope="row">Service</th><td>53.85%<span aria-hidden="true" style="width: 53.85%"></span></td><td>75.00%<span aria-hidden="true" style="width: 75.00%"></span></td></tr><tr><th scope="row">API endpoint</th><td>73.08%<span aria-hidden="true" style="width: 73.08%"></span></td><td>79.17%<span aria-hidden="true" style="width: 79.17%"></span></td></tr><tr><th scope="row">Code repository</th><td>46.15%<span aria-hidden="true" style="width: 46.15%"></span></td><td>79.17%<span aria-hidden="true" style="width: 79.17%"></span></td></tr></tbody>
+          </table>
+          <!-- /metrics:validation -->
+        </section>
+
+        <section aria-labelledby="reliability">
+          <h2 id="reliability">Evaluating decisions and keeping the workflow running</h2>
+          <p>I designed and ran the evaluation process for bug triage and contributed to recurring evaluations of the wider RCA system. I compared predictions with outcomes confirmed by engineers and QA reviewers. Confusion matrices helped me isolate cases where the agent risked dismissing a genuine defect.</p>
+          <figure class="evaluation">
+            <figcaption>How a reviewed case informs the next evaluation</figcaption>
+            <ol>
+              <li>Evaluate reviewed cases</li>
+              <li>Trace incorrect decisions</li>
+              <li>Save regression cases</li>
+              <li>Propose changes</li>
+              <li>Rerun earlier cases</li>
+              <li>Engineers review changes</li>
+            </ol>
+          </figure>
+          <p>I inspected the evidence behind each error. A missing service mapping calls for a data correction. An agent that receives a complete result and overstates its significance needs a better decision rule. I turned representative failures into reusable test cases with expected outcomes and brought proposed changes to engineers for review.</p>
+          <p>We compared the team’s average weighted accuracy in the first three weeks of evaluation with the last three weeks. The workflow improved at both identifying root causes and proposing fixes.</p>
+          <h3>Looking beyond source code</h3>
+          <p>Consider a feature that works in one environment and disappears in another, even though both run identical code. An investigation needs to account for feature flags, experiment assignments, traffic routing, deployment coverage and the settings actually in effect.</p>
+          <p>I studied historical configuration issues and grouped recurring causes into examples and investigation templates the agent could retrieve. I retested cases it had previously missed to check whether the new context changed its conclusions.</p>
+          <h3>Following a report through delivery</h3>
+          <p>I independently managed daily RCA runs. A run could produce a sound diagnosis and still leave the engineer waiting because the issue tracker never received it. I traced incomplete executions, diagnosed MCP tool failures and worked with platform engineers on recurring integration problems.</p>
+          <p>I introduced checks that stop the workflow when required analysis is missing and verify report completeness before delivery. Tracking the final write to the issue tracker separately helped us see where a completed investigation still needed attention.</p>
+          <!-- metrics:delivery -->
+          <p class="case-metric"><strong>≈60% → 90%</strong> Stability of the workflow’s final write to the issue tracker. This measures report delivery only.</p>
+          <!-- /metrics:delivery -->
+        </section>
+
+        <section aria-labelledby="compliance">
+          <h2 id="compliance">Automating privacy reviews for external data sharing</h2>
+          <p>I built a pipeline to help privacy specialists review requests to share data externally. It combines project documentation, due diligence questionnaire responses and earlier assessments. An LLM drafts a risk analysis and flags conflicting answers for specialists to review in a dashboard.</p>
+          <p>I added incremental processing so the pipeline could reuse earlier results and avoid repeated service calls. This let us analyze more of each questionnaire while privacy specialists retained responsibility for risk decisions.</p>
+          <!-- metrics:compliance -->
+          <p>The pipeline reduced manual effort for external data-sharing privacy reviews by 60%.</p>
+          <!-- /metrics:compliance -->
+        </section>
+
+        <details class="skills">
+          <summary>Technical skills</summary>
+          <dl>
+            <div><dt>Applied AI</dt><dd>LLM agents, RAG, prompt and context design, structured outputs, evidence-based reasoning</dd></div>
+            <div><dt>Agent infrastructure</dt><dd>MCP, tool calling, domain skills, orchestration, API integration, human review and execution guardrails</dd></div>
+            <div><dt>Evaluation and reliability</dt><dd>Precision-first classification, confusion matrices, failure analysis, golden datasets, regression testing and production monitoring</dd></div>
+            <div><dt>Data engineering</dt><dd>Python, incremental pipelines, data quality, service dependencies, code lineage and automated reporting</dd></div>
+            <div><dt>Privacy and security</dt><dd>Root cause analysis, bug bounty triage, privacy risk assessment and compliance automation</dd></div>
+          </dl>
+        </details>
+        <section aria-labelledby="lessons">
+          <h2 id="lessons">What I learned</h2>
+          <p>The hardest question was how much evidence to require. A single tool response can look decisive until you ask which part of the user’s experience that tool could actually observe.</p>
+          <p>Working with engineers and privacy specialists changed how I evaluate an agent. I now ask whether a reviewer can follow its reasoning, see what it missed and decide what to check next. Sometimes the most useful result is a precise explanation of why the investigation is still open.</p>
+        </section>
+        <a class="return case-return" href="/experience/">All experience</a>
       </div>
     </article>
   </main>

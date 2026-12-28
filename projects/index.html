@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects — Yang Hu</title>
-  <meta name="description" content="Explore Interview Coach, a web application for recorded interview practice with automatic transcription and AI feedback.">
+  <meta name="description" content="Explore Yang Hu’s projects in natural language processing, distributed systems, Philadelphia housing data, interview coaching and multimodal AI for traffic light detection.">
   <link rel="canonical" href="https://yang-hu.com/projects/">
   <link rel="icon" href="/assets/monogram.svg">
   <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
@@ -34,6 +34,136 @@
       <h1>Projects</h1>
       <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#projects"/></svg>
     </div>
+    <article class="project">
+      <div>
+        <h2><a href="/projects/amazon-review-prediction.html">Amazon Review Helpfulness Prediction <span class="arrow" aria-hidden="true"></span></a></h2>
+        <p>Which Amazon reviews will shoppers mark as helpful? We trained a model on electronics reviews and tested how well it worked on newer reviews and other product categories.</p>
+        <p class="tools">Python, PyTorch, RoBERTa and Hugging Face Transformers</p>
+        <div class="resources">
+          <a href="/projects/amazon-review-prediction.html">How it works <span class="arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/younghu312/AmazonReviewPrediction" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+      </div>
+      <section class="walkthrough" aria-label="Amazon review helpfulness prediction">
+        <div class="stages illustrated-stages" role="group" aria-label="Explore the experiment">
+          <input type="radio" name="amazon" id="amazon-reviews" checked aria-describedby="reviews-description">
+          <label for="amazon-reviews">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M30 38h100a10 10 0 0 1 10 10v66a10 10 0 0 1-10 10H73l-30 22v-22H30a10 10 0 0 1-10-10V48a10 10 0 0 1 10-10Z"/>
+              <path d="m55 52 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2ZM85 62h34M85 79h21M40 102h79"/>
+            </svg>
+            Reviews
+          </label>
+          <p id="reviews-description">We trained on 24,000 electronics reviews from 2015–2018. Half received at least three helpful votes and half received none.</p>
+          <input type="radio" name="amazon" id="amazon-model" aria-describedby="model-description">
+          <label for="amazon-model">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M20 38h48v40H20zM32 52h24M32 64h14M44 78v12q0 12 12 12h48q12 0 12-12V78M80 102v17"/>
+              <path d="M92 38h48v40H92zM104 65v-6m12 6V49m12 16V55"/>
+              <circle cx="80" cy="132" r="13"/>
+            </svg>
+            Model
+          </label>
+          <p id="model-description">A logistic regression model combines RoBERTa’s text score with eight features, including review length and the product’s rating count.</p>
+          <input type="radio" name="amazon" id="amazon-results" aria-describedby="results-description">
+          <label for="amazon-results">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M25 36v101h113M43 119V96h17v23zM77 119V80h17v39zM111 119V64h17v55z"/>
+              <path d="m43 74 27-21 18 6 38-28m-21 1 21-1-2 21"/>
+            </svg>
+            Results
+          </label>
+          <p id="results-description">Adding metadata raised average accuracy from 75.98% to 78.31% on reviews from a later year or a different product category.</p>
+        </div>
+      </section>
+    </article>
+    <article class="project">
+      <div>
+        <h2><a href="/projects/penncloud.html">PennCloud <span class="arrow" aria-hidden="true"></span></a></h2>
+        <p>A distributed platform for webmail and cloud storage. An admin console lets operators monitor servers, take a node offline and watch the system recover.</p>
+        <p class="tools">C++, SMTP, HTTP/1.1 and replicated key-value storage</p>
+        <div class="resources">
+          <a href="/projects/penncloud.html">How it works <span class="arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/younghu312/penncloud/tree/main" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+      </div>
+      <section class="walkthrough" aria-label="Inside PennCloud">
+        <div class="stages illustrated-stages" role="group" aria-label="Explore PennCloud">
+          <input type="radio" name="penncloud" id="cloud-system" checked aria-describedby="system-description">
+          <label for="cloud-system">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M40 109h-6a24 24 0 0 1 0-48h3a39 39 0 0 1 76-4 26 26 0 0 1 8 52h-1"/>
+              <rect x="40" y="79" width="80" height="30" rx="5"/>
+              <rect x="40" y="109" width="80" height="30" rx="5"/>
+              <path d="M53 94h18m-18 30h18m25-30h1m9 0h1m-11 30h1m9 0h1"/>
+            </svg>
+            System
+          </label>
+          <p id="system-description">Mail and Drive share a replicated key-value store. The admin console shows which servers are online and where each copy of the data lives.</p>
+          <input type="radio" name="penncloud" id="cloud-mail" aria-describedby="mail-description">
+          <label for="cloud-mail">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M40 58 20 73v60a6 6 0 0 0 6 6h108a6 6 0 0 0 6-6V73l-20-15"/>
+              <path d="M40 86V34h80v52M58 55h44M58 71h29M20 73l60 39 60-39M23 136l44-32m26 0 44 32"/>
+            </svg>
+            Mail
+          </label>
+          <p id="mail-description">One inbox collects messages from PennCloud users and external senders. SMTP handles delivery to and from other mail servers.</p>
+          <input type="radio" name="penncloud" id="cloud-drive" aria-describedby="drive-description">
+          <label for="cloud-drive">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M24 139a6 6 0 0 1-6-6V48a6 6 0 0 1 6-6h35l14 15h50a6 6 0 0 1 6 6v16"/>
+              <path d="M33 83V69h76v10M24 139h96a7 7 0 0 0 7-5l16-55H42a7 7 0 0 0-7 5l-15 53"/>
+            </svg>
+            Drive
+          </label>
+          <p id="drive-description">Drive uses a list of file paths to build folders. Moving a folder updates the paths of all the files and subfolders inside it.</p>
+        </div>
+      </section>
+    </article>
+    <article class="project">
+      <div>
+        <h2><a href="/projects/philly-home-value-explorer.html">Philly Home Value Explorer <span class="arrow" aria-hidden="true"></span></a></h2>
+        <p>How have home values changed across Philadelphia? Explore the city by ZIP code and compare housing trends alongside school enrollment, reported crime and neighborhood demographics.</p>
+        <p class="tools">React, Leaflet, Recharts, FastAPI and PostgreSQL</p>
+        <div class="resources">
+          <a href="/projects/philly-home-value-explorer.html">How it works <span class="arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/younghu312/philly-home-value-explorer" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+      </div>
+      <section class="walkthrough" aria-label="Inside Philly Home Value Explorer">
+        <div class="stages illustrated-stages" role="group" aria-label="Explore the app’s features">
+          <input type="radio" name="philly" id="philly-map" checked aria-describedby="map-description">
+          <label for="philly-map">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="m49 55-30 12v76l40-16 42 16 40-16V51l-29 12M59 87v40m42-39v55"/>
+              <path d="M106 54c0 19-26 44-26 44S54 73 54 54a26 26 0 0 1 52 0Z"/>
+              <circle cx="80" cy="54" r="9"/>
+            </svg>
+            Map
+          </label>
+          <p id="map-description">Switch between home values, property assessments, reported incidents and school counts. Select a ZIP code to see local details.</p>
+          <input type="radio" name="philly" id="philly-compare" aria-describedby="compare-description">
+          <label for="philly-compare">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M14 88 44 62l30 26M21 82v55h46V82M36 137v-28h16v28"/>
+              <path d="m86 68 30-26 30 26M93 62v75h46V62m-31 75v-28h16v28M107 78v9m18-9v9M14 137h132"/>
+            </svg>
+            Compare
+          </label>
+          <p id="compare-description">Choose two or three ZIP codes to compare monthly home values and reported crime trends on the same timeline.</p>
+          <input type="radio" name="philly" id="philly-rankings" aria-describedby="rankings-description">
+          <label for="philly-rankings">
+            <svg viewBox="0 0 160 180" aria-hidden="true">
+              <path d="M18 138V90h40V68h44v39h40v31H18Zm40-48v48m44-31v31"/>
+              <path d="m80 19 6 12 14 2-10 10 2 13-12-6-12 6 2-13-10-10 14-2Z"/>
+            </svg>
+            Rankings
+          </label>
+          <p id="rankings-description">Rank ZIP codes by home value growth over a chosen period, or explore rankings for safety and student hubs.</p>
+        </div>
+      </section>
+    </article>
     <article class="project">
       <div>
         <h2><a href="/projects/interview-coach.html">Interview Coach <span class="arrow" aria-hidden="true"></span></a></h2>
@@ -66,6 +196,22 @@
           <p id="caption-2">The coach returns structured feedback. MongoDB stores transcripts, scores and coaching tips for later review.</p>
         </div>
       </section>
+    </article>
+    <article class="project">
+      <div>
+        <h2><a href="/projects/traffic-light-detection.html">Traffic Light Detection <span class="arrow" aria-hidden="true"></span></a></h2>
+        <p>How well can an AI model read a distant traffic light? We compared SEAL’s LLM-guided visual search (V*), GPT-4V and YOLO on street scenes, including images where no signal was present.</p>
+        <p class="tools">Python, PyTorch, GPT-4V, GPT-4o-mini and YOLO</p>
+        <div class="resources">
+          <a href="/projects/traffic-light-detection.html">How it works <span class="arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/younghu312/vstar" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+      </div>
+      <figure class="walkthrough benchmark">
+        <figcaption>Color accuracy on small traffic lights</figcaption>
+        <div><span>SEAL</span> 100%</div>
+        <div><span>GPT-4V</span> ≈ 87%</div>
+      </figure>
     </article>
   </main>
   <footer class="wrap footer">

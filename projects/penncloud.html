@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PennCloud — Yang Hu</title>
+  <meta name="description" content="Yang Hu’s work on PennCloud, a distributed webmail and cloud drive platform built for CIS 505 at Penn.">
+  <link rel="canonical" href="https://yang-hu.com/projects/penncloud.html">
+  <link rel="icon" href="/assets/monogram.svg">
+  <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js"></script>
+</head>
+<body class="detail">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/" aria-label="Yang Hu home"><img src="/assets/monogram.svg" alt="" width="62" height="44"></a>
+    <nav class="site-nav" aria-label="Main">
+        <button type="button" class="toggle menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Menu" hidden><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button>
+        <div id="nav-list">
+          <a href="/">Home</a>
+          <a href="/experience/">Experience</a>
+          <a href="/research/">Research</a>
+          <a href="/projects/" aria-current="location">Projects</a>
+          <a href="/education/">Education</a>
+        </div>
+      </nav>
+    <button class="toggle theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <a class="return" href="/projects/">Projects</a>
+    <article class="reading">
+      <div class="byline">
+        <h1>PennCloud</h1>
+        <p class="meta">CIS 505 · Spring 2026</p>
+      </div>
+      <div class="prose">
+        <p>Our team at the University of Pennsylvania built PennCloud, a distributed platform that combines webmail, a cloud drive and an admin console. Both mail and file storage run on a replicated key-value store.</p>
+        <div class="resources">
+          <a href="https://github.com/younghu312/penncloud/tree/main" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+
+        <a class="project-preview" href="/assets/penncloud/dashboard.png" aria-label="View the PennCloud dashboard at full size">
+          <img src="/assets/penncloud/dashboard.png" width="2280" height="842" alt="PennCloud dashboard with shortcuts to Mail, Drive, Account and Runner Game.">
+        </a>
+
+        <h2>System architecture</h2>
+        <a class="project-preview" href="/assets/penncloud/system-architecture.png" aria-label="View the system architecture diagram at full size">
+          <img src="/assets/penncloud/system-architecture.png" width="1674" height="702" alt="A load balancer routes browser requests to two frontend servers. The frontends and SMTP server connect to a coordinator and three replicated storage nodes.">
+        </a>
+        <ul>
+          <li><strong>Request routing.</strong> A load balancer redirects requests to healthy frontend servers. All frontends can validate the same session cookie because they share session data in the key-value store.</li>
+          <li><strong>Data access.</strong> A coordinator tracks which storage nodes hold each partition. The frontend asks the coordinator where to find a row, then reads or writes directly to the storage node.</li>
+          <li><strong>Failure recovery.</strong> The coordinator can promote a backup when a primary stops sending heartbeats. A primary can acknowledge a write while a backup is offline, so replicas may temporarily disagree. Restarting nodes replay local logs and can synchronize with a live replica.</li>
+        </ul>
+
+        <h2>How the mailbox works</h2>
+        <a class="project-preview" href="/assets/penncloud/mail.png" aria-label="View the PennCloud mailbox at full size">
+          <img src="/assets/penncloud/mail.png" width="2204" height="1604" loading="lazy" alt="Empty inbox above a compose form with recipient, subject and message fields.">
+        </a>
+        <ul>
+          <li><strong>Inbox lookup.</strong> The storage API can retrieve a row by key but cannot list rows. Each mailbox therefore keeps an index of message IDs. Conditional writes let concurrent deliveries update that index safely.</li>
+          <li><strong>Message history.</strong> Each message has a separate row for its sender, recipient, subject, body and timestamp. Replies and forwards retain a reference to the original message.</li>
+          <li><strong>External delivery.</strong> An SMTP server accepts incoming mail into the same mailbox used for internal messages. Outgoing mail can reach a recipient’s mail server directly through DNS MX lookup or use an authenticated relay.</li>
+        </ul>
+
+        <h2>How cloud storage works</h2>
+        <a class="project-preview" href="/assets/penncloud/drive.png" aria-label="View PennCloud Drive at full size">
+          <img src="/assets/penncloud/drive.png" width="2246" height="1538" loading="lazy" alt="Drive root folder with a storage meter, folder creation and upload controls, and a file listing.">
+        </a>
+        <ul>
+          <li><strong>File uploads.</strong> Drive uses three rows per user. One holds the file contents, another holds file and folder metadata, and the third lists every path. Before accepting an upload, Drive checks the total file size against the user’s quota.</li>
+          <li><strong>Folder views.</strong> To open a folder, Drive finds the paths whose immediate parent is that folder. It then loads the metadata for those entries to build the listing.</li>
+          <li><strong>Moves and renames.</strong> Renaming a folder changes every path beneath it. Drive replaces the old path prefix, copies the contents and metadata to the new keys, removes the old entries and updates the path index.</li>
+        </ul>
+
+        <h2>Tech stack</h2>
+        <ul class="stack">
+          <li>C++ and POSIX sockets</li>
+          <li>HTTP/1.1, SMTP and DNS</li>
+          <li>Replicated key-value store</li>
+          <li>HTML and CSS</li>
+        </ul>
+
+        <h2>My contribution</h2>
+        <p>I built PennCloud’s webmail service, including the inbox and tools for composing, replying to, forwarding and deleting messages. I also helped the team develop the other services and refined the shared interface and navigation across PennCloud.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <a href="/" class="return">Home</a>
+    <small>© <span id="year"></span> Yang Hu</small>
+    <div class="contacts">
+        <a href="mailto:yh312@upenn.edu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+        <a href="https://github.com/younghu312" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+      </div>
+  </footer>
+</body>
+</html>
