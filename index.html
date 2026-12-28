@@ -1,201 +1,72 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yang Hu — Portfolio</title>
-  <meta name="description" content="Portfolio and research of Yang Hu.">
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yang Hu — AI Engineer &amp; Researcher</title>
+  <meta name="description" content="Yang Hu is an AI engineer, researcher and master’s student at the University of Pennsylvania. Explore data engineering, computer vision, medical imaging research and projects.">
+  <link rel="canonical" href="https://yang-hu.com/">
+  <link rel="icon" href="/assets/monogram.svg">
+  <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">Yang Hu</a>
-      <nav class="nav" aria-label="Main">
-        <button class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
-        <ul id="nav-list" class="nav-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <!-- <li><a href="#skills">Skills</a></li> -->
-          <li><a href="#internships">Internships</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#projects">Projects</a></li>
-        </ul>
-      </nav>
-    </div>
+<body class="home">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/" aria-label="Yang Hu home" aria-current="page"><img src="/assets/monogram.svg" alt="" width="62" height="44"></a>
+    <div class="contacts">
+        <a href="mailto:yh312@upenn.edu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+        <a href="https://github.com/younghu312" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+      </div>
+    <button class="toggle theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
   </header>
-
-  <main id="main" class="container">
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1>Hi, I’m Yang Hu👋</h1>
-          <p>CS at Penn • Building AI solutions that transform industries.</p>
-          <div class="cta-row">
-            <a class="button" href="mailto:yh312@upenn.edu">Contact</a>
-            <a class="button secondary" href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="button secondary" href="https://github.com/younghu312" target="_blank" rel="noopener">GitHub</a>
-          </div>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="cover" id="about">
+      <div class="intro">
+        <h1>Yang <em>Hu</em></h1>
+        <p class="role">AI Engineer <i>&amp;</i> Researcher</p>
+        <p class="bio">I’m a master’s student at the <a href="https://www.upenn.edu/" target="_blank" rel="noopener">University of Pennsylvania</a>. I build data systems and study how computer vision can help doctors interpret CT scans.</p>
+      </div>
+      <div class="portrait">
+        <div class="plates" aria-hidden="true">
+          <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#experience"/></svg>
+          <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#research"/></svg>
+          <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#projects"/></svg>
+          <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#education"/></svg>
         </div>
-        <div class="hero-photo">
-          <img src="../assets/IMG_8133.jpeg" alt="Yang Hu photo">
-        </div>
+        <svg class="figure" role="img" aria-label="Yang Hu" viewBox="0 0 700 674">
+          <defs>
+            <!-- Outline follows the original portrait, at half resolution within the responsive crop. -->
+            <clipPath id="silhouette">
+              <path d="M69 678 L81 611 Q80 573 98 539 L103 526 Q124 505 124 478 Q127 458 139 442 Q151 405 169 385 Q184 348 262 316 C278 309 282 269 317 266 L318 247 Q302 241 303 222 Q298 221 295 208 L294 196 L290 191 L292 189 L287 183 L289 180 L285 174 L288 154 Q292 135 299 129 L298 125 Q310 99 342 98 L351 95 L345 94 L359 91 L351 89 L368 87 Q390 86 404 98 C430 112 466 139 466 166 L461 163 L462 171 L454 174 L450 187 L450 198 L471 204 Q469 222 458 240 L448 245 L444 257 L432 272 Q430 289 424 292 L450 313 Q455 319 467 322 C505 329 520 373 529 394 L537 406 Q550 417 554 447 L564 484 L566 505 Q578 538 570 566 L568 579 C591 611 588 641 584 656 Q584 666 604 678Z"/>
+            </clipPath>
+          </defs>
+          <image clip-path="url(#silhouette)" href="/assets/cover.jpg" width="700" height="674"/>
+        </svg>
       </div>
     </section>
-
-
-    <section id="about" class="card">
-      <h2>About</h2>
-      <p>
-        I’m Yang Hu, a master’s student in <a href="https://www.cis.upenn.edu" target="_blank" rel="noopener">Computer and Information Science</a> at 
-        <a href="https://www.upenn.edu/" target="_blank" rel="noopener">the University of Pennsylvania</a>. 
-        I earned my Bachelor’s degree in computer science and business studies from 
-        <a href="https://www.nyu.edu/" target="_blank" rel="noopener">New York University</a>. 
-        I’m focused on building AI systems that drive real-world transformation, improving decision-making, efficiency, and accessibility across industries. At 
-        <a href="https://www.jllt.com/" target="_blank" rel="noopener">JLL Technologies</a>, I integrated LLMs into automated data pipelines to enhance data quality and scale enterprise analytics workflows. At 
-        <a href="https://nyulangone.org/" target="_blank" rel="noopener">NYU Langone Health</a>, I applied deep learning to medical imaging research focused on improving early disease assessment and clinical decision support 
-        (<a href="https://www.medrxiv.org/content/10.1101/2025.07.06.25330963v1.full" target="_blank" rel="noopener">Paper</a>). 
-        In Summer 2026, I will join 
-        <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a> 
-        as a Data Engineer Intern, where I will explore integrating LLMs and agent-based systems into large-scale data workflows.
-      </p>
-
-
-    
-    <section id="education" class="card">
-      <h2>Education</h2>
-      <ul class="edu-list">
-        <li>
-          <div class="edu-text">
-            <a href="https://www.upenn.edu/" target="_blank" rel="noopener" class="item-title">
-              University of Pennsylvania
-            </a>
-            <span class="item-sub">M.S.E. in Computer & Information Science • Aug 2025 – Dec 2026 (Expected)</span>
-          </div>
-          <div class="edu-logo">
-            <img src="assets/logos/upenn.png" alt="UPenn Logo">
-          </div>
-        </li>
-        <li>
-          <div class="edu-text">
-            <a href="https://www.nyu.edu/" target="_blank" rel="noopener" class="item-title">
-              New York University
-            </a>
-            <span class="item-sub">B.A. in Computer Science & Business Studies • Sept 2021 – May 2025</span>
-            <span class="item-sub honors">
-              Honors: Magna Cum Laude, University Honors Scholar, Albert Gallatin Scholar, Dean's List
-            </span>
-          </div>
-          <div class="edu-logo">
-            <img src="assets/logos/nyu.png" alt="NYU Logo">
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- <section id="skills" class="card">
-      <h2>Skills</h2>
-      
-      <h3>Programming & Languages</h3>
-      <ul class="pill-list">
-        <li>Python</li><li>Java</li><li>C</li><li>SQL</li><li>JavaScript</li><li>MATLAB</li>
-      </ul>
-
-      <h3>Cloud & Databases</h3>
-      <ul class="pill-list">
-       <li>Azure Databricks</li><li>AWS / Azure</li><li>MongoDB</li><li>PostgreSQL / MySQL</li>
-      </ul>
-
-      <h3>Machine Learning & AI</h3>
-      <ul class="pill-list">
-        <li>scikit-learn</li><li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li>
-        <li>Computer Vision</li><li>LLMs</li>
-      </ul>
-
-      <h3>Tools & Frameworks</h3>
-      <ul class="pill-list">
-        <li>Docker</li><li>Git & GitHub</li><li>CI/CD</li><li>Flask</li><li>React.js</li>
-        <li>Tableau</li><li>Plotly</li>
-      </ul>
-    </section> -->
-
-
-    <section id="internships" class="card">
-      <h2>Internships</h2>
-      <ul class="link-list">
-        <li>
-          <a href="work/tiktok.html">
-            <span class="item-title">TikTok — Data Engineer Intern</span>
-            <!-- <span class="item-sub">Exploring LLM + agent-based data workflows (Summer 2026)</span> -->
-            <span class="item-date">2026</span>
-          </a>
-        </li>
-
-        <li>
-          <a href="work/jll-technologies.html">
-            <span class="item-title">JLL Technologies — Data Engineering Intern</span>
-            <span class="item-sub">Entity matching with GPT-4, SQL & PySpark pipelines, CI/CD automation</span>
-            <span class="item-date">2024</span>
-          </a>
-        </li>
-
-        <li>
-          <a href="work/gardenstar-group.html">
-            <span class="item-title">Gardenstar Group — Data Scientist Intern</span>
-            <span class="item-sub">Real estate analytics, housing price prediction, time-series forecasting</span>
-            <span class="item-date">2023</span>
-          </a>
-        </li>
-
-        <li>
-          <a href="work/apexus-tech.html">
-            <span class="item-title">Apexus Tech — Data Analyst Intern</span>
-            <span class="item-sub">Automated ETF data pipelines, MySQL storage, NLP sentiment visualization</span>
-            <span class="item-date">2023</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-
-  <section id="research" class="card">
-    <h2>Research</h2>
-    <ul class="link-list">
-      <li>
-        <a href="research/ct-severity.html">
-          <span class="item-title">Department of Radiology, NYU Langone Health — Research Assistant</span>
-          <span class="item-sub">CT metadata pipeline, Medical image segmentation, Dino V2 self-supervised learning</span>
-        </a>
-      </li>
-      <li>
-        <a href="research/traffic-light-detection.html">
-          <span class="item-title">Computer Vision Research Project, NYU — Researcher</span>
-          <span class="item-sub">LLM-guided visual search (V*), GPT-4V benchmarking, YOLO traffic light detection</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-    <section id="projects" class="card">
-      <h2>Projects</h2>
-      <ul class="link-list">
-        <li>
-          <a href="projects/interview-coach.html">
-            <span class="item-title">Interview Coach Web App</span>
-            <span class="item-sub">AI interview coach with live feedback; Python + MongoDB</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+    <nav class="index" aria-label="Explore">
+      <a id="internships" href="/experience/">
+        <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#experience"/></svg>
+        <span>Experience</span><span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a id="research" href="/research/">
+        <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#research"/></svg>
+        <span>Research</span><span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a id="projects" href="/projects/">
+        <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#projects"/></svg>
+        <span>Projects</span><span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a id="education" href="/education/">
+        <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#education"/></svg>
+        <span>Education</span><span class="arrow" aria-hidden="true"></span>
+      </a>
+    </nav>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      © <span id="year"></span> Yang Hu
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js"></script>
 </body>
 </html>

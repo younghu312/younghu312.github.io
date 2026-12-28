@@ -1,71 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interview Answer Coaching System — Yang Hu</title>
   <meta name="description" content="Containerized full-stack app for practicing interview answers with live transcription and AI feedback.">
-  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="canonical" href="https://yang-hu.com/projects/interview-coach.html">
+  <link rel="icon" href="/assets/monogram.svg">
+  <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">Yang Hu</a>
-      <nav class="nav" aria-label="Main">
-        <a href="../index.html#projects">← Back</a>
+<body class="detail">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/" aria-label="Yang Hu home"><img src="/assets/monogram.svg" alt="" width="62" height="44"></a>
+    <nav class="site-nav" aria-label="Main">
+        <button type="button" class="toggle menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Menu" hidden><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button>
+        <div id="nav-list">
+          <a href="/">Home</a>
+          <a href="/experience/">Experience</a>
+          <a href="/research/">Research</a>
+          <a href="/projects/" aria-current="location">Projects</a>
+          <a href="/education/">Education</a>
+        </div>
       </nav>
-    </div>
+    <button class="toggle theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
   </header>
-
-  <main class="container article">
-    <h1>Interview Answer Coaching System</h1>
-    <div class="meta">Project</div>
-
-    <div class="prose">
-      <p>
-        A containerized full-stack platform that lets users practice interview questions
-        through live recording, automatic transcription, and AI-driven feedback.
-      </p>
-      <h3 class="text-lg font-semibold"><a class="button" href="https://github.com/younghu312/interview-coach" target="_blank" rel="noopener">Code</a></h3>
-      <h3 class="text-lg font-semibold">System Components</h3>
-      <ul>
-        <li><strong>🧠 ML Client:</strong> Captures audio, transcribes with OpenAI, generates structured feedback.</li>
-        <li><strong>🌐 Web App (Flask):</strong> Dashboard to record answers, submit sessions, and review results.</li>
-        <li><strong>🗄️ MongoDB:</strong> Central store for transcripts, scores, and coaching tips.</li>
-      </ul>
-
-      <h3 class="text-lg font-semibold">Features</h3>
-      <ul>
-        <li>In-browser recording with immediate transcription and rubric-style feedback.</li>
-        <li>Session history with stored transcripts and model comments for review.</li>
-        <li>Containerized services for reproducible local dev and deployment.</li>
-      </ul>
-
-      <h3 class="text-lg font-semibold">Tech Stack</h3>
-      <ul>
-        <li>Python, Flask</li>
-        <li>OpenAI API (speech-to-text & feedback)</li>
-        <li>MongoDB</li>
-        <li>Docker / Docker Compose</li>
-        <li>HTML5 Audio, JavaScript</li>
-        <li>Git</li>
-        <li>CI/CD</li>
-      </ul>
-
-      <!-- Optional buttons row (add links later if you want) -->
-      <!--
-      <h3 class="text-lg font-semibold">Links</h3>
-      <div class="button-row">
-        <h3 class="text-lg font-semibold"><a class="button" href="YOUR_REPO_LINK" target="_blank" rel="noopener">Code</a></h3>
-        <h3 class="text-lg font-semibold"><a class="button" href="YOUR_DEMO_LINK" target="_blank" rel="noopener">Demo</a></h3>
+  <main id="main" class="wrap" tabindex="-1">
+    <a class="return" href="/projects/">Projects</a>
+    <article class="reading">
+      <div class="byline">
+        <h1>Interview Answer Coaching System</h1>
+        <p class="meta">Project</p>
       </div>
-      -->
-    </div>
-  </main>
+      <div class="prose">
+        <p>
+          A containerized full-stack platform that lets users practice interview questions
+          through live recording, automatic transcription, and AI-driven feedback.
+        </p>
+        <div class="resources">
+          <a href="https://github.com/younghu312/interview-coach" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
 
-  <footer class="site-footer">
-    <div class="container">© <span id="year"></span> Yang Hu</div>
+        <h2>System Components</h2>
+        <ul>
+          <li><strong>ML Client:</strong> Captures audio, transcribes with OpenAI, generates structured feedback.</li>
+          <li><strong>Web App (Flask):</strong> Dashboard to record answers, submit sessions, and review results.</li>
+          <li><strong>MongoDB:</strong> Central store for transcripts, scores, and coaching tips.</li>
+        </ul>
+
+        <h2>Features</h2>
+        <ul>
+          <li>In-browser recording with immediate transcription and rubric-style feedback.</li>
+          <li>Session history with stored transcripts and model comments for review.</li>
+          <li>Containerized services for reproducible local dev and deployment.</li>
+        </ul>
+
+        <h2>Tech Stack</h2>
+        <ul class="stack">
+          <li>Python, Flask</li>
+          <li>OpenAI API (speech-to-text & feedback)</li>
+          <li>MongoDB</li>
+          <li>Docker / Docker Compose</li>
+          <li>HTML5 Audio, JavaScript</li>
+          <li>Git</li>
+          <li>CI/CD</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <a href="/" class="return">Home</a>
+    <small>© <span id="year"></span> Yang Hu</small>
+    <div class="contacts">
+        <a href="mailto:yh312@upenn.edu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+        <a href="https://github.com/younghu312" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+      </div>
   </footer>
-  <script src="../assets/js/main.js"></script>
 </body>
 </html>

@@ -1,45 +1,57 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TikTok — Yang Hu</title>
   <meta name="description" content="TikTok Internship — Yang Hu">
-  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="canonical" href="https://yang-hu.com/work/tiktok.html">
+  <link rel="icon" href="/assets/monogram.svg">
+  <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">Yang Hu</a>
-      <nav class="nav" aria-label="Main">
-        <a href="../index.html#internships">← Back</a>
+<body class="detail">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/" aria-label="Yang Hu home"><img src="/assets/monogram.svg" alt="" width="62" height="44"></a>
+    <nav class="site-nav" aria-label="Main">
+        <button type="button" class="toggle menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Menu" hidden><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button>
+        <div id="nav-list">
+          <a href="/">Home</a>
+          <a href="/experience/" aria-current="location">Experience</a>
+          <a href="/research/">Research</a>
+          <a href="/projects/">Projects</a>
+          <a href="/education/">Education</a>
+        </div>
       </nav>
-    </div>
+    <button class="toggle theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
   </header>
-
-  <main class="container article">
-    <div class="prose">
-      <section class="internship-detail card">
-        <!-- Company Logo -->
-        <div class="flex justify-center mb-4">
-          <img src="../assets/logos/tiktok.png" alt="TikTok Logo" class="company-logo">
-        </div>
-
-        <!-- Company Overview -->
-        <div class="mb-4">
-          <h2 class="text-xl font-bold">TikTok</h2>
-          <p>
-            <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a> is a global social media platform known for short-form video content, creator-driven communities, and large-scale content recommendation systems powered by advanced data infrastructure and AI.
-          </p>
-        </div>
-      </section>
-    </div>
+  <main id="main" class="wrap" tabindex="-1">
+    <a class="return" href="/experience/">Experience</a>
+    <article class="reading">
+      <div class="byline">
+        <img class="company-logo" src="/assets/thumbs/tiktok.png" alt="">
+        <h1>TikTok</h1>
+        <p class="meta">Data Engineer Intern · May 2026 – Aug 2026</p>
+      </div>
+      <div class="prose">
+        <p>
+          <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a> is a global social media platform known for short-form video content, creator-driven communities, and large-scale content recommendation systems powered by advanced data infrastructure and AI.
+        </p>
+      </div>
+    </article>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">© <span id="year"></span> Yang Hu</div>
+  <footer class="wrap footer">
+    <a href="/" class="return">Home</a>
+    <small>© <span id="year"></span> Yang Hu</small>
+    <div class="contacts">
+        <a href="mailto:yh312@upenn.edu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+        <a href="https://github.com/younghu312" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+      </div>
   </footer>
-
-  <script src="../assets/js/main.js"></script>
 </body>
 </html>

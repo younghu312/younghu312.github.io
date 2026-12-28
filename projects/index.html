@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Yang Hu</title>
+  <meta name="description" content="Explore Interview Coach, a web application for recorded interview practice with automatic transcription and AI feedback.">
+  <link rel="canonical" href="https://yang-hu.com/projects/">
+  <link rel="icon" href="/assets/monogram.svg">
+  <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js"></script>
+</head>
+<body class="chapter projects">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/" aria-label="Yang Hu home"><img src="/assets/monogram.svg" alt="" width="62" height="44"></a>
+    <nav class="site-nav" aria-label="Main">
+        <button type="button" class="toggle menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Menu" hidden><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button>
+        <div id="nav-list">
+          <a href="/">Home</a>
+          <a href="/experience/">Experience</a>
+          <a href="/research/">Research</a>
+          <a href="/projects/" aria-current="page">Projects</a>
+          <a href="/education/">Education</a>
+        </div>
+      </nav>
+    <button class="toggle theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="chapter-title">
+      <h1>Projects</h1>
+      <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#projects"/></svg>
+    </div>
+    <article class="project">
+      <div>
+        <h2><a href="/projects/interview-coach.html">Interview Coach <span class="arrow" aria-hidden="true"></span></a></h2>
+        <p>A web app for practicing interview answers aloud. Record a response, read the transcript and get live feedback you can revisit before your next attempt.</p>
+        <p class="tools">Python, Flask, OpenAI API, MongoDB and Docker</p>
+        <div class="resources">
+          <a href="/projects/interview-coach.html">How it works <span class="arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/younghu312/interview-coach" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+      </div>
+      <section class="walkthrough" aria-label="Illustrated Interview Coach workflow">
+        <svg class="sound" viewBox="0 0 480 180" fill="none" stroke-linecap="round" aria-hidden="true">
+          <g class="wave" stroke="currentColor" stroke-width="5">
+            <path d="M10 87v6m10-8v10m10-16v22m10-30v38m10-28v18m10-32v46m10-59v72m10-86v100m10-86v72m10-48v24m10-31v38m10-57v76m10-105v134m10-146v158m10-135v112m10-95v78m10-52v26m10-17v8m10-11v14m10-32v50m10-58v66m10-86v106m10-116v126m10-95v64m10-51v38m10-27v16m10-24v32m10-42v52m10-47v42m10-65v88m10-96v104m10-123v142m10-126v110m10-93v76m10-55v34m10-26v18m10-15v12m10-22v32m10-46v60m10-73v86m10-73v60m10-43v26m10-35v44m10-35v26m10-17v8m10-10v12m10-9v6"/>
+          </g>
+          <g class="transcript" stroke="currentColor" stroke-width="5">
+            <path d="M65 28h285M65 59h350M65 90h320M65 121h336M65 152h147"/>
+          </g>
+          <path class="notes" stroke="var(--paper)" stroke-width="8" d="M82 38h120m48 62h123m-308 62h74"/>
+        </svg>
+        <div class="stages" role="group" aria-label="Stages of interview practice">
+          <input type="radio" name="stage" id="step-0" checked aria-describedby="caption-0">
+          <label for="step-0">Record</label>
+          <p id="caption-0">The browser captures an answer to a practice question using HTML5 Audio.</p>
+          <input type="radio" name="stage" id="step-1" aria-describedby="caption-1">
+          <label for="step-1">Transcribe</label>
+          <p id="caption-1">The Python client sends the recording to OpenAI for speech-to-text transcription.</p>
+          <input type="radio" name="stage" id="step-2" aria-describedby="caption-2">
+          <label for="step-2">Review</label>
+          <p id="caption-2">The coach returns structured feedback. MongoDB stores transcripts, scores and coaching tips for later review.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <a href="/" class="return">Home</a>
+    <small>© <span id="year"></span> Yang Hu</small>
+    <div class="contacts">
+        <a href="mailto:yh312@upenn.edu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+        <a href="https://github.com/younghu312" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+      </div>
+  </footer>
+</body>
+</html>

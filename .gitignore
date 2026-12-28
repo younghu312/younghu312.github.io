@@ -1,0 +1,10 @@
+# Impeccable workspace and generated design notes
+/.impeccable/
+/DESIGN.md
+/PRODUCT.md
+
+# Local research deliverable outside the portfolio
+/hest_bench_deliverable/
+
+# macOS Finder metadata
+.DS_Store

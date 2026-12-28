@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="experience" viewBox="0 0 100 100">
+    <path d="M5 61 50 83 95 61V70L50 93 5 70ZM5 45 50 67 95 45V54L50 77 5 54ZM5 29 50 7 95 29 50 51ZM5 29V38L50 61 95 38V29M50 51V61M50 67V77M50 83V93"/>
+  </symbol>
+  <symbol id="research" viewBox="0 0 100 100">
+    <g transform="rotate(30 50 50)">
+      <circle cx="50" cy="50" r="43"/>
+      <ellipse cx="50" cy="50" rx="32" ry="43"/>
+      <ellipse cx="50" cy="50" rx="14" ry="43"/>
+      <ellipse cx="50" cy="50" rx="43" ry="12"/>
+      <path d="M12 30Q50 10 88 30M12 70Q50 90 88 70"/>
+    </g>
+  </symbol>
+  <symbol id="projects" viewBox="0 0 100 100">
+    <path d="m9 30 41-23 41 23v42L50 95 9 72ZM9 30l41 22 41-22M50 52v43M23 38v26l27 15 27-15V38M36 45v11l14 8 14-8V45M23 22l27 15 27-15M37 14l13 8 13-8"/>
+  </symbol>
+  <symbol id="education" viewBox="0 0 100 100">
+    <path d="M50 88Q37 73 5 72V20Q34 20 50 37Q66 20 95 20V72Q63 73 50 88ZM50 37V88M50 88Q37 66 16 62V13Q38 16 50 37Q62 16 84 13V62Q63 66 50 88ZM50 88Q47 63 29 54V8Q46 17 50 37Q54 17 71 8V54Q53 63 50 88Z"/>
+  </symbol>
+</svg>

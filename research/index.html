@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Yang Hu</title>
+  <meta name="description" content="Research at NYU and NYU Langone Health on deep learning for CT imaging and multimodal visual search for traffic lights. Read the preprint and explore the code.">
+  <link rel="canonical" href="https://yang-hu.com/research/">
+  <link rel="icon" href="/assets/monogram.svg">
+  <link rel="preload" as="font" href="/assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js"></script>
+</head>
+<body class="chapter research">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/" aria-label="Yang Hu home"><img src="/assets/monogram.svg" alt="" width="62" height="44"></a>
+    <nav class="site-nav" aria-label="Main">
+        <button type="button" class="toggle menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Menu" hidden><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"/></svg></button>
+        <div id="nav-list">
+          <a href="/">Home</a>
+          <a href="/experience/">Experience</a>
+          <a href="/research/" aria-current="page">Research</a>
+          <a href="/projects/">Projects</a>
+          <a href="/education/">Education</a>
+        </div>
+      </nav>
+    <button class="toggle theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#moon"/></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="chapter-title">
+      <h1>Research</h1>
+      <svg aria-hidden="true" class="drawing"><use href="/assets/figures/chapters.svg#research"/></svg>
+    </div>
+    <article class="study">
+      <div class="study-meta">
+        <strong>NYU Langone Health</strong>
+        <p>Department of Radiology</p>
+        <p>Research Assistant</p>
+      </div>
+      <div>
+        <h2><a href="/research/ct-severity.html">Predicting acute pancreatitis severity from CT scans <span class="arrow" aria-hidden="true"></span></a></h2>
+        <p>Can a CT scan taken at admission help doctors identify patients at risk of severe pancreatitis? I built a CT metadata pipeline, segmented pancreas images and trained vision transformers with DINO-v2.</p>
+        <div class="resources">
+          <a href="https://www.medrxiv.org/content/10.1101/2025.07.06.25330963v1.full" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#paper"/></svg>Preprint on medRxiv</a>
+          <a href="https://github.com/nyu-shenlab/ap-severity-evaluation" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+      </div>
+      <svg class="slices" viewBox="0 0 240 210" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <defs>
+          <g id="slice" fill="var(--paper)">
+            <path d="M18 55 119 10 222 55 120 101Z"/>
+            <ellipse cx="120" cy="55" rx="68" ry="28" fill="none"/>
+            <ellipse cx="120" cy="55" rx="51" ry="21" fill="none"/>
+            <ellipse cx="120" cy="55" rx="34" ry="14" fill="none"/>
+            <ellipse cx="120" cy="55" rx="17" ry="7" fill="none"/>
+          </g>
+        </defs>
+        <use href="#slice" y="100"/><use href="#slice" y="80"/>
+        <use href="#slice" y="60"/><path d="M18 95 119 50 222 95 120 141Z" fill="var(--mark)" stroke="var(--mark)"/>
+        <use href="#slice" y="20"/><use href="#slice"/>
+      </svg>
+    </article>
+    <article class="study">
+      <div class="study-meta">
+        <strong>New York University</strong>
+        <p>Computer Vision Research Project</p>
+        <p>Researcher</p>
+      </div>
+      <div>
+        <h2><a href="/research/traffic-light-detection.html">Traffic light detection with multimodal AI <span class="arrow" aria-hidden="true"></span></a></h2>
+        <p>How well can an AI model read a distant traffic light? We compared SEAL’s LLM-guided visual search (V*), GPT-4V and YOLO on street scenes, including images where no signal was present.</p>
+        <div class="resources">
+          <a href="https://github.com/younghu312/vstar" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#github"/></svg>Code</a>
+        </div>
+      </div>
+      <figure class="benchmark">
+        <figcaption>Small light accuracy</figcaption>
+        <div><span>SEAL</span> 100%</div>
+        <div><span>GPT-4V</span> ≈ 87%</div>
+      </figure>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <a href="/" class="return">Home</a>
+    <small>© <span id="year"></span> Yang Hu</small>
+    <div class="contacts">
+        <a href="mailto:yh312@upenn.edu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+        <a href="https://github.com/younghu312" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/yh312/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+      </div>
+  </footer>
+</body>
+</html>
